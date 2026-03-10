@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyon-sdk"
+version = "0.1.0"
+description = "PolyON Platform SDK for Python"
+authors = [{name = "Triangle.s", email = "dev@triangles.co.kr"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "PyJWT>=2.8.0",
+    "cryptography>=41.0.0",
+    "httpx>=0.25.0",
+]
+
+[project.optional-dependencies]
+ldap = ["python-ldap>=3.4.0"]
+s3 = ["boto3>=1.28.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
